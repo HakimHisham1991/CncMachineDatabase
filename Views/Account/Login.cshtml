@@ -1,0 +1,41 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+}
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <i class="fas fa-industry"></i>
+            <h1>CNC Machine Database</h1>
+            <p>Sign in to manage your machine data</p>
+        </div>
+        <form method="post" asp-action="Login" asp-controller="Account">
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    @Model.ErrorMessage
+                </div>
+            }
+            <div class="form-group">
+                <label for="Username"><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="Username" name="Username" value="@Model.Username"
+                       placeholder="Enter username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="Password"><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="Password" name="Password"
+                       placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+        </form>
+    </div>
+</div>
